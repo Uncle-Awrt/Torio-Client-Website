@@ -2,7 +2,8 @@
   min-height: 100vh;
   position: relative;
   font-family: var(--font-geist-sans), 'Inter', sans-serif;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes this a scroll container and the sidebar stops sticking */
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
 }
@@ -46,6 +47,7 @@
   flex-direction: column;
   position: sticky;
   top: 100px;
+  align-self: flex-start;
   height: calc(100vh - 120px);
 }
 
@@ -586,6 +588,43 @@
   margin-top: auto;
 }
 
+/* ---------- Desktop: the sidebar and the page scroll separately ----------
+   The page is one screen tall and does not scroll; the sidebar list and the content each have their own scrollbar. */
+@media (min-width: 901px) {
+  .page {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .docsContainer {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .sidebar {
+    position: static;
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .sidebarSticky,
+  .contentArea {
+    overscroll-behavior: contain;
+  }
+
+  .contentArea {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  }
+}
+
 /* ---------- Mobile / tablet: sidebar becomes a slide-in drawer ---------- */
 @media (max-width: 900px) {
   .docsContainer {
@@ -638,7 +677,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 80;
+    z-index: 110; /* over the site header (100) */
     background: rgba(4, 4, 8, 0.65);
   }
 
@@ -649,7 +688,7 @@
     bottom: 0;
     height: 100dvh;
     width: min(86vw, 340px);
-    z-index: 90;
+    z-index: 120;
     background: #121118;
     border-right: 1px solid rgba(255, 61, 127, 0.22);
     transform: translateX(-100%);
@@ -665,6 +704,8 @@
 
   .sidebarSticky {
     padding: 0 1rem;
+    /* scrolling to the end of the drawer list does not carry on into the page */
+    overscroll-behavior: contain;
   }
 
   .drawerHead {

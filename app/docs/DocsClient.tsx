@@ -96,6 +96,8 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ [initial.category]: true })
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const bodyRef = useRef<HTMLDivElement>(null)
+  // on desktop the content scrolls on its own, apart from the sidebar
+  const contentRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const { category, moduleId } = resolve(searchParams.get('category'), searchParams.get('module'))
@@ -120,10 +122,20 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
     if (!isSidebarOpen) return
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsSidebarOpen(false) }
     document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
+    // pin the body where it is: overflow: hidden alone does not stop the page scrolling on iOS
+    const y = window.scrollY
+    const body = document.body.style
+    body.position = 'fixed'
+    body.top = `-${y}px`
+    body.left = '0'
+    body.right = '0'
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      body.position = ''
+      body.top = ''
+      body.left = ''
+      body.right = ''
+      window.scrollTo({ top: y, behavior: 'instant' })
     }
   }, [isSidebarOpen])
 
@@ -139,6 +151,7 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
     setExpanded((prev) => ({ ...prev, [category]: true }))
     pushUrl(category, moduleId, lang)
     window.scrollTo({ top: 0 })
+    contentRef.current?.scrollTo({ top: 0 })
   }
 
   const changeLang = (l: Lang) => {
@@ -295,7 +308,7 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
         </div>
       </aside>
 
-      <main className={styles.contentArea}>
+      <main ref={contentRef} className={styles.contentArea}>
         {activeText ? (
           <article className={styles.docArticle} lang={untranslated ? 'en' : lang}>
             <header className={styles.articleHeader}>
@@ -328,6 +341,9 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
             )}
           </article>
         ) : null}
+        <footer className={styles.footer}>
+          <p>&copy; 2025 - 2026 TorioGhost External</p>
+        </footer>
       </main>
     </>
   )
@@ -359,9 +375,6 @@ export default function DocsClient({ docsData }: { docsData: DocsData }) {
         </Suspense>
       </div>
 
-      <footer className={styles.footer}>
-        <p>&copy; 2025 - 2026 TorioGhost External</p>
-      </footer>
     </div>
   )
 }

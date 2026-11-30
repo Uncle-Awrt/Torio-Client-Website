@@ -16,30 +16,30 @@ const asset = (path: string) => `${BASE}${path.startsWith('/') ? path : `/${path
 
 const DOCS_ENABLED = !!process.env.NEXT_PUBLIC_DOCS_ENABLED
 
-const TOTAL_MODULES = '80+'
+const TOTAL_MODULES = '90+'
 const MODULE_CATEGORIES = [
-  { id: 'combat', label: 'Combat', count: 19, examples: ['Aim Assist', 'TriggerBot', 'Reach', 'Auto Crystal'] },
+  { id: 'combat', label: 'Combat', count: 21, examples: ['Aim Assist', 'TriggerBot', 'Reach', 'Auto Crystal'] },
   { id: 'movement', label: 'Movement', count: 17, examples: ['Velocity', 'Clutch', 'Toggle Sprint', 'Timer'] },
   { id: 'visual', label: 'Visual', count: 36, examples: ['ESP', 'Trajectories', 'Freecam', 'Emote'] },
-  { id: 'utility', label: 'Utility & Settings', count: 17, examples: ['Blink', 'Stream Hide', 'Ore Miner', 'Auto 360'] },
+  { id: 'utility', label: 'Utility & Settings', count: 21, examples: ['Blink', 'Stream Hide', 'Ore Miner', 'Auto 360'] },
 ]
 
 // features shown as alternating screenshot / text rows
 const FEATURES = [
   {
     title: 'HUD Editor',
-    body: 'Drag the watermark, Array List, Radar, Target HUD, Armor HUD, Keystrokes and the rest anywhere on screen, and resize them.',
-    img: { src: 'images/hud_editor.webp', w: 1919, h: 1079, alt: 'HUD editor with movable Watermark, ArrayList, Radar, Media Player and Notifications boxes' },
+    body: 'Drag the watermark, Array List, Minimap, Target HUD, Armor HUD, Keystrokes and the rest anywhere on screen, and resize them. The − next to an Array List entry hides that module from the list.',
+    img: { src: 'images/hud_editor.webp', w: 1920, h: 1080, alt: 'HUD editor with Watermark, Player List, Minimap, Armor HUD, Keybind List, Target HUD, Keystrokes and Notifications boxes, and the Array List with a minus button on each entry' },
   },
   {
     title: 'Emotes',
     body: 'Hold B to open the emote wheel: 30 emotes from a wave to a breakdown dance, on five pages. Your cosmetics follow the pose.',
-    img: { src: 'images/emote_wheel.webp', w: 1600, h: 1000, alt: 'Emote wheel open over the game, on the Party page with Shuffle selected' },
+    img: { src: 'images/emote_wheel.webp', w: 1920, h: 1080, alt: 'Emote wheel open over the game, on the Dance page with Hype selected' },
   },
   {
     title: 'Cosmetics',
-    body: 'Hats, capes, wings and pets on your own character, with a 3D preview. Only you see them.',
-    img: { src: 'images/cosmetics.webp', w: 1628, h: 671, alt: 'Cosmetics tab with a 3D preview next to a Minecraft player wearing wings and a bandana' },
+    body: 'Hats, capes, wings and pets on your own character, with a 3D preview. Some capes are animated, like the brush-ink 鳥男 Cape. Only you see them.',
+    img: { src: 'images/cosmetics.webp', w: 1920, h: 1080, alt: 'Player seen from behind wearing the 鳥男 cape and a headband, with a small round pet on the shoulder' },
   },
   {
     title: 'Version Switcher',
@@ -62,23 +62,24 @@ const GUI_MODES: { id: string; label: string; title: string; body: string; glass
     label: 'Window',
     title: 'One window, every module',
     body: 'Categories on the left, toggles and settings on the right. Search jumps straight to a module.',
-    glass: { src: 'images/gui_glass_window.webp', w: 1919, h: 1079, alt: 'Glass-mode GUI window over Minecraft, showing Visual modules' },
-    solid: { src: 'images/gui_window.webp', w: 1919, h: 1079, alt: 'Solid-mode GUI window over Minecraft, showing Visual modules' },
+    glass: { src: 'images/gui_glass_window.webp', w: 1920, h: 1080, alt: 'Glass-mode GUI window over Minecraft, showing Combat modules' },
+    solid: { src: 'images/gui_window.webp', w: 1920, h: 1080, alt: 'Solid-mode GUI window over Minecraft, showing Combat modules' },
   },
   {
     id: 'clickgui',
     label: 'Click GUI',
     title: 'Every category open at once',
     body: 'One panel per category across the screen. Enabled modules light up pink.',
-    glass: { src: 'images/gui_glass_clickgui.webp', w: 1919, h: 1079, alt: 'Glass-mode click GUI with Combat, Movement, Visual, Utility and Client panels' },
-    solid: { src: 'images/gui_ingame.webp', w: 1919, h: 1079, alt: 'Solid-mode click GUI with Combat, Movement, Visual, Utility and Client panels' },
+    glass: { src: 'images/gui_glass_clickgui.webp', w: 1920, h: 1080, alt: 'Glass-mode click GUI with Combat, Movement, Visual, Utility and Client panels' },
+    solid: { src: 'images/gui_ingame.webp', w: 1920, h: 1080, alt: 'Solid-mode click GUI with Combat, Movement, Visual, Utility and Client panels' },
   },
   {
     id: 'external',
     label: 'External',
     title: 'Or keep it out of the game',
     body: 'Run the GUI as its own window next to Minecraft, so nothing is drawn over the game.',
-    glass: { src: 'images/gui_external_side.webp', w: 1633, h: 689, alt: 'External GUI window running next to the Minecraft window' },
+    glass: { src: 'images/gui_external_side_glass.webp', w: 1868, h: 704, alt: 'Glass-mode GUI window next to the Minecraft window, showing Utility modules' },
+    solid: { src: 'images/gui_external_side.webp', w: 1868, h: 704, alt: 'Solid-mode GUI window next to the Minecraft window, showing Utility modules' },
   },
 ]
 
