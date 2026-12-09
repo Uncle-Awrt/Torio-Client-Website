@@ -258,7 +258,7 @@ export default function Home() {
                 <img src={asset('download.svg')} alt="" className={styles.downloadsIcon} width={16} height={16} aria-hidden="true" />
                 {downloads.toLocaleString()} downloads
               </li>
-              <li>Bedrock 26.30 – 26.65</li>
+              <li>Bedrock 26.30 – 26.70</li>
               <li>Windows 10 &amp; 11</li>
             </ul>
           </div>
