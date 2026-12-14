@@ -5,9 +5,7 @@
 name: Deploy Next.js site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+  # No push trigger: update-downloads.yml deploys every push with the latest download link.
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
