@@ -717,3 +717,10 @@
 .heroText .heroMeta {
   font-size: 1rem;
 }
+
+/* the facts wrap here, and a separator dot would start a line */
+@media (max-width: 760px) {
+  .heroMeta li + li::before {
+    display: none;
+  }
+}

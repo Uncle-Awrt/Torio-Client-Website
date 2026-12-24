@@ -16,29 +16,29 @@ const asset = (path: string) => `${BASE}${path.startsWith('/') ? path : `/${path
 
 const DOCS_ENABLED = !!process.env.NEXT_PUBLIC_DOCS_ENABLED
 
-const TOTAL_MODULES = '90+'
+const TOTAL_MODULES = '100+'
 
 // features shown two by two, screenshot above text
 const FEATURES = [
   {
     title: 'HUD Editor',
     body: 'Move and resize every HUD element on screen.',
-    img: { src: 'images/hud_editor.webp', w: 1920, h: 1080, alt: 'HUD editor with Watermark, Player List, Minimap, Armor HUD, Keybind List, Target HUD, Keystrokes and Notifications boxes, and the Array List with a minus button on each entry' },
+    img: { src: 'images/hud_editor.webp', w: 1920, h: 1080, alt: 'HUD editor with a named box around each HUD element, such as Armor HUD, Radar, Target HUD, Inventory View and Potion HUD, and the Array List with a minus button on each entry' },
   },
   {
     title: 'Emotes',
     body: '30 emotes from one wheel.',
-    img: { src: 'images/emote_wheel.webp', w: 1920, h: 1080, alt: 'Emote wheel open over the game, on the Dance page with Hype selected' },
+    img: { src: 'images/emote_wheel.webp', w: 1920, h: 1080, alt: 'Emote wheel open over the game, on the Dance page' },
   },
   {
     title: 'Cosmetics',
-    body: 'Hats, capes, wings and pets for your character. Only you see them.',
-    img: { src: 'images/cosmetics.webp', w: 1920, h: 1080, alt: 'Player seen from behind wearing the 鳥男 cape and a headband, with a small round pet on the shoulder' },
+    body: 'Hats, wings, pets and capes, or draw a cape of your own. Only you see them.',
+    img: { src: 'images/cosmetics.webp', w: 1920, h: 1080, alt: 'Player seen from behind with a headband, a cape with the Torio chick, a small round pet at the shoulder, a purple magic circle at the feet and a white cat in glasses' },
   },
   {
     title: 'Version Switcher',
     body: 'Install any supported Minecraft version from the connect screen.',
-    img: { src: 'images/version_switcher.webp', w: 767, h: 607, alt: 'Switch Minecraft Version screen listing versions' },
+    img: { src: 'images/version_switcher.webp', w: 758, h: 598, alt: 'Switch Minecraft Version screen with a Download button for each version, from 26.71 down' },
   },
 ]
 
@@ -57,15 +57,15 @@ const GUI_MODES: { id: string; label: string; title: string; glass: Shot; solid?
     id: 'clickgui',
     label: 'Click GUI',
     title: 'Every category open at once',
-    glass: { src: 'images/gui_glass_clickgui.webp', w: 1920, h: 1080, alt: 'Glass-mode click GUI with Combat, Movement, Visual, Utility and Client panels' },
-    solid: { src: 'images/gui_ingame.webp', w: 1920, h: 1080, alt: 'Solid-mode click GUI with Combat, Movement, Visual, Utility and Client panels' },
+    glass: { src: 'images/gui_glass_clickgui.webp', w: 1920, h: 1080, alt: 'Glass-mode click GUI with Combat, Movement, Visual, HUD and Utility panels' },
+    solid: { src: 'images/gui_ingame.webp', w: 1920, h: 1080, alt: 'Solid-mode click GUI with Combat, Movement, Visual, HUD and Utility panels' },
   },
   {
     id: 'external',
     label: 'External',
     title: 'Or keep it out of the game',
-    glass: { src: 'images/gui_external_side_glass.webp', w: 1868, h: 704, alt: 'Glass-mode GUI window next to the Minecraft window, showing Utility modules' },
-    solid: { src: 'images/gui_external_side.webp', w: 1868, h: 704, alt: 'Solid-mode GUI window next to the Minecraft window, showing Utility modules' },
+    glass: { src: 'images/gui_external_side_glass.webp', w: 1770, h: 774, alt: 'Glass-mode GUI window next to the Minecraft window, showing Utility modules' },
+    solid: { src: 'images/gui_external_side.webp', w: 1770, h: 774, alt: 'Solid-mode GUI window next to the Minecraft window, showing Combat modules' },
   },
 ]
 
@@ -258,8 +258,9 @@ export default function Home() {
                 <img src={asset('download.svg')} alt="" className={styles.downloadsIcon} width={16} height={16} aria-hidden="true" />
                 {downloads.toLocaleString()} downloads
               </li>
-              <li>Bedrock 26.30 – 26.70</li>
+              <li>Bedrock 26.30 – 26.71</li>
               <li>Windows 10 &amp; 11</li>
+              <li>Written in C++</li>
             </ul>
           </div>
         </section>

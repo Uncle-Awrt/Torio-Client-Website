@@ -57,6 +57,27 @@ const UI: Record<Lang, Record<string, string>> = {
   },
 }
 
+// pages that were renamed or merged into another one: old id -> new id
+const RENAMED: Record<string, string> = {
+  AntiBlindness: 'AntiEffects',
+  TrueSight: 'AntiEffects',
+  LagSwitch: 'AirStuck',
+  ThirdPersonNametag: 'NameTag',
+  StorageESP: 'BlockESP',
+  Minimap: 'Radar',
+  PingDisplay: 'InfoHUD',
+  FPSDisplay: 'InfoHUD',
+  Clock: 'InfoHUD',
+  PotCounter: 'ItemCounter',
+  ArrowCounter: 'ItemCounter',
+  DefaultKeybinds: 'Keybinds',
+  Safety: 'IsItSafe',
+  License: 'IsItSafe',
+  Input: 'Overview',
+  Overlay: 'Overview',
+  ReadingTheGame: 'Overview',
+}
+
 const readStoredLang = (): Lang | null => {
   try {
     const v = localStorage.getItem(LANG_KEY)
@@ -82,9 +103,14 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
   const firstCategory = categories.find((c) => pages[c.id]?.length)?.id ?? categories[0].id
 
   const resolve = (cat: string | null, mod: string | null) => {
-    const category = cat && pages[cat]?.length ? cat : firstCategory
+    const wanted = mod ? RENAMED[mod] ?? mod : null
+    // an old link can name the category a page was in before it moved: then find the page itself
+    const home = wanted && !pages[cat ?? '']?.some((m) => m.id === wanted)
+      ? categories.find((c) => pages[c.id]?.some((m) => m.id === wanted))?.id
+      : undefined
+    const category = home ?? (cat && pages[cat]?.length ? cat : firstCategory)
     const list = pages[category] ?? []
-    const moduleId = mod && list.some((m) => m.id === mod) ? mod : list[0]?.id ?? ''
+    const moduleId = wanted && list.some((m) => m.id === wanted) ? wanted : list[0]?.id ?? ''
     return { category, moduleId }
   }
 
