@@ -260,7 +260,6 @@ export default function Home() {
               </li>
               <li>Bedrock 26.30 – 26.71</li>
               <li>Windows 10 &amp; 11</li>
-              <li>Written in C++</li>
             </ul>
           </div>
         </section>
