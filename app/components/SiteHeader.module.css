@@ -6,7 +6,7 @@
   background: rgba(10, 10, 15, 0.7);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .inner {
@@ -29,14 +29,14 @@
   font-family: var(--font-poetsen-one), sans-serif;
   font-size: 1.35rem;
   font-weight: 400;
-  color: var(--accent-soft, #ff4da6);
+  color: #ff6b9d;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .brand:focus-visible,
 .navLink:focus-visible {
-  outline: 2px solid var(--accent-soft, #ff4da6);
+  outline: 2px solid #ff6b9d;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -57,11 +57,11 @@
   width: 1px;
   height: 18px;
   margin: 0 0.5rem;
-  background: var(--border, rgba(255, 20, 147, 0.25));
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .navLink {
-  color: var(--muted, #d3a3bc);
+  color: #a39dab;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;

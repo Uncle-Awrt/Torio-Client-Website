@@ -33,6 +33,8 @@ a {
 }
 /* slim dark scrollbar in the site colours instead of the thick system one */
 html {
+  /* keep the scrollbar's space on every page: /docs scrolls inside itself, so the header would shift otherwise */
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }

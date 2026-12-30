@@ -3,13 +3,8 @@
 import { useState, useEffect, useMemo, useRef, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { marked } from 'marked'
-import markedKatex from 'marked-katex-extension'
-import 'katex/dist/katex.min.css'
 import SiteHeader from '../components/SiteHeader'
 import styles from './docs.module.css'
-
-// $...$ inline and $$...$$ display math in the docs, rendered to HTML at parse time
-marked.use(markedKatex({ throwOnError: false, nonStandard: true }))
 
 export type Lang = 'en' | 'ja'
 
@@ -57,7 +52,7 @@ const UI: Record<Lang, Record<string, string>> = {
   },
 }
 
-// pages that were renamed or merged into another one: old id -> new id
+// pages that were renamed, merged or removed: old id -> the page to open instead
 const RENAMED: Record<string, string> = {
   AntiBlindness: 'AntiEffects',
   TrueSight: 'AntiEffects',
@@ -73,9 +68,14 @@ const RENAMED: Record<string, string> = {
   DefaultKeybinds: 'Keybinds',
   Safety: 'IsItSafe',
   License: 'IsItSafe',
-  Input: 'Overview',
-  Overlay: 'Overview',
-  ReadingTheGame: 'Overview',
+  Input: 'IsItSafe',
+  Overlay: 'IsItSafe',
+  ReadingTheGame: 'IsItSafe',
+  Overview: 'IsItSafe',
+  Network: 'IsItSafe',
+  Rotations: 'CommonOptions',
+  ConfigFile: 'Configs',
+  Modules: 'Installation',
 }
 
 const readStoredLang = (): Lang | null => {
@@ -121,7 +121,7 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
   const [selectedModuleId, setSelectedModuleId] = useState(initial.moduleId)
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ [initial.category]: true })
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const bodyRef = useRef<HTMLDivElement>(null)
+  const articleRef = useRef<HTMLElement>(null)
   // on desktop the content scrolls on its own, apart from the sidebar
   const contentRef = useRef<HTMLElement>(null)
 
@@ -201,7 +201,7 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
 
   // links inside a page (?category=..&module=..) switch pages without a reload
   useEffect(() => {
-    const el = bodyRef.current
+    const el = articleRef.current
     if (!el) return
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element).closest('a')
@@ -336,18 +336,26 @@ function DocsContent({ docsData }: { docsData: DocsData }) {
 
       <main ref={contentRef} className={styles.contentArea}>
         {activeText ? (
-          <article className={styles.docArticle} lang={untranslated ? 'en' : lang}>
-            <header className={styles.articleHeader}>
+          <article ref={articleRef} className={styles.docArticle} lang={untranslated ? 'en' : lang}>
+            <header className={`${styles.articleHeader} ${renderedContent.trim() ? '' : styles.articleHeaderOnly}`}>
               <div className={styles.categoryBreadcrumb}>
                 {t.docs} / {labelOf(selectedCategory)}
               </div>
               <h1 className={styles.articleTitle}>{activeText.name}</h1>
-              {activeText.description && <p className={styles.articleDescription}>{activeText.description}</p>}
+              {activeText.description && (
+                <p
+                  className={styles.articleDescription}
+                  dangerouslySetInnerHTML={{ __html: marked.parseInline(activeText.description, { async: false }) as string }}
+                />
+              )}
             </header>
 
             {untranslated && <p className={styles.notice} lang="ja">{t.englishOnly}</p>}
 
-            <div ref={bodyRef} className={styles.docBody} dangerouslySetInnerHTML={{ __html: renderedContent }} />
+            {/* many module pages are only the description in the header */}
+            {renderedContent.trim() && (
+              <div className={styles.docBody} dangerouslySetInnerHTML={{ __html: renderedContent }} />
+            )}
 
             {(prev || next) && (
               <nav className={styles.pager} aria-label="Pages">

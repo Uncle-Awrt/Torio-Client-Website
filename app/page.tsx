@@ -235,8 +235,6 @@ export default function Home() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.background} aria-hidden="true" />
-      <div className={styles.noise} aria-hidden="true" />
       <SiteHeader />
 
       <main className={styles.main}>
@@ -250,7 +248,6 @@ export default function Home() {
             <p className={styles.subtitle}>A free external ghost client for Minecraft Bedrock</p>
             <div className={styles.actions}>
               <DownloadButton large exeUrl={exeUrl} zipUrl={zipUrl} latestUrl={latestUrl} />
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={`${styles.button} ${styles.ghostButton}`}>GitHub</a>
               <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className={`${styles.button} ${styles.ghostButton}`}>Discord</a>
             </div>
             <ul className={styles.heroMeta}>
